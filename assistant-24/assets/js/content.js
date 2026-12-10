@@ -3,9 +3,9 @@
 // В HTML уже стоят запасные значения для работы без JS; здесь они заменяются значениями из CONFIG.
 // Только createElement/textContent — никакого innerHTML.
 
-import { CONFIG } from './config.js?v=3';
-import { linkFor } from './lead.js?v=3';
-import { NBSP, formatMoney, pluralRu, pilotPrice, isPilotActive } from './format.js?v=3';
+import { CONFIG } from './config.js?v=4';
+import { linkFor } from './lead.js?v=4';
+import { NBSP, formatMoney, pluralRu, pilotPrice, isPilotActive } from './format.js?v=4';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const ICONS = 'assets/img/icons.svg';

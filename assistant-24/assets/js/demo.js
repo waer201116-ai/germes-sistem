@@ -2,8 +2,8 @@
 // «Ася печатает…», карточка уведомления после целевого вопроса, «Начать заново».
 // Все тексты — из CONFIG.demo, вывод только через createElement/textContent.
 
-import { CONFIG } from './config.js?v=3';
-import { createMessage, createTyping } from './hero-chat.js?v=3';
+import { CONFIG } from './config.js?v=4';
+import { createMessage, createTyping } from './hero-chat.js?v=4';
 
 const one = (name, root = document) => root.querySelector(`[data-js="${name}"]`);
 const all = (name, root = document) => Array.from(root.querySelectorAll(`[data-js="${name}"]`));

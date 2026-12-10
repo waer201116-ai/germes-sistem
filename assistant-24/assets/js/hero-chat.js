@@ -3,7 +3,7 @@
 // Пауза, когда чат вне экрана или вкладка скрыта. При prefers-reduced-motion остаётся статичный
 // диалог из разметки.
 
-import { CONFIG } from './config.js?v=3';
+import { CONFIG } from './config.js?v=4';
 
 const BEFORE_TYPING_MS = 500; // клиент написал → Ася начинает печатать
 

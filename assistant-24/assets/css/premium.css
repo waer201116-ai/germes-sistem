@@ -1,0 +1,352 @@
+/* Премиальный слой «Ассистент 24»: подключается последним и уточняет токены и компоненты.
+   — глубокий контраст и выверенная типографика;
+   — благородные отступы, тонкие полупрозрачные рамки карточек;
+   — стеклянные кнопки в духе iOS (Liquid Glass): размытие 14 px, полупрозрачный градиент,
+     световая кромка по верхнему краю, мягкая тень, плавный отклик. */
+
+:root {
+  --color-ink: #0B1020;
+  --color-text-2: #3E4A5F;
+  --color-surface: #F6F7FA;
+  --color-border: rgba(15, 23, 42, .08);
+  --hairline: rgba(15, 23, 42, .07);
+  --hairline-strong: rgba(15, 23, 42, .12);
+
+  --section-pad: clamp(4.5rem, 3.2rem + 5.4vw, 8.5rem);
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 1px 2px rgba(11, 16, 32, .04), 0 12px 32px -16px rgba(11, 16, 32, .12);
+  --shadow-card-hover: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 2px 4px rgba(11, 16, 32, .04), 0 24px 48px -20px rgba(30, 41, 99, .22);
+
+  /* Стекло */
+  --glass-blur: 14px;
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .55);
+  --ease-glass: cubic-bezier(.22, 1, .36, 1);
+}
+
+body {
+  color: var(--color-text-2);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Типографика ---------- */
+
+h1,
+.text-display {
+  font-weight: 800;
+  letter-spacing: -0.032em;
+  line-height: 1.06;
+}
+
+h2,
+.text-h2 {
+  font-weight: 800;
+  letter-spacing: -0.026em;
+  line-height: 1.1;
+}
+
+h3,
+.text-h3 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.text-lead {
+  color: var(--color-text-2);
+  line-height: 1.6;
+}
+
+.text-price {
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.section-head {
+  margin-bottom: clamp(2.5rem, 1.8rem + 2.4vw, 4rem);
+}
+
+/* ---------- Фоны секций: мягкий, «дорогой» серый вместо плоского ---------- */
+
+.section--alt {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .6) 0%, rgba(255, 255, 255, 0) 40%),
+    var(--color-surface);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* ---------- Карточки: тонкие полупрозрачные рамки, глубина ---------- */
+
+.card,
+.section:not(.section--alt) .card,
+.price-card,
+.faq__item,
+.lead-request {
+  background: rgba(255, 255, 255, .78);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.card {
+  padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  transition:
+    border-color var(--dur-base) var(--ease-glass),
+    box-shadow var(--dur-base) var(--ease-glass),
+    transform var(--dur-base) var(--ease-glass);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: rgba(58, 86, 232, .22);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+}
+
+.chat {
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 30px 70px -30px rgba(30, 41, 99, .35), 0 8px 20px -12px rgba(11, 16, 32, .12);
+}
+
+.price-card {
+  padding: clamp(2rem, 1.6rem + 1.2vw, 2.5rem) clamp(1.5rem, 1.2rem + 1vw, 2rem);
+}
+
+.price-card--featured {
+  border: 1px solid rgba(58, 86, 232, .45);
+  box-shadow:
+    0 0 0 4px rgba(58, 86, 232, .07),
+    0 30px 60px -28px rgba(46, 71, 209, .45),
+    0 1px 0 rgba(255, 255, 255, .9) inset;
+}
+
+.faq__item {
+  padding-inline: var(--space-2);
+}
+
+/* Пилот: тёплое стекло с тонкой рамкой */
+.pilot {
+  background:
+    linear-gradient(135deg, rgba(255, 241, 236, .95) 0%, rgba(255, 248, 245, .9) 100%);
+  border: 1px solid rgba(180, 68, 42, .14);
+  box-shadow: var(--shadow-card);
+}
+
+.pilot__btn {
+  margin-top: var(--space-2);
+}
+
+/* ---------- Шапка: тоньше линия, больше воздуха ---------- */
+
+.site-header::before {
+  background: rgba(255, 255, 255, .72);
+  border-bottom: 1px solid var(--hairline);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+}
+
+/* =========================================================================
+   Стеклянные кнопки (Liquid Glass)
+   ========================================================================= */
+
+.btn {
+  border-radius: 16px;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  transition:
+    background-color var(--dur-base) var(--ease-glass),
+    border-color var(--dur-base) var(--ease-glass),
+    color var(--dur-base) var(--ease-glass),
+    box-shadow 350ms var(--ease-glass),
+    transform 350ms var(--ease-glass),
+    filter var(--dur-base) var(--ease-glass);
+}
+
+/* Основные действия: насыщенное синее стекло */
+.btn--primary,
+.btn--glass {
+  color: #FFFFFF;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .04) 38%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(180deg, rgba(64, 90, 236, .94) 0%, rgba(38, 56, 196, .96) 100%);
+  border: 1px solid rgba(255, 255, 255, .22);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  box-shadow:
+    var(--glass-edge),
+    inset 0 -1px 0 rgba(8, 14, 60, .25),
+    0 10px 28px -10px rgba(38, 56, 196, .6),
+    0 2px 6px rgba(11, 16, 32, .08);
+}
+
+.btn--glass:hover,
+.btn--glass:active {
+  color: #FFFFFF;
+}
+
+/* Второстепенные и Telegram: светлое прозрачное стекло */
+.btn--secondary,
+.btn--telegram {
+  color: var(--color-primary-active);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .62) 100%);
+  border: 1px solid rgba(58, 86, 232, .28);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    inset 0 -1px 0 rgba(58, 86, 232, .08),
+    0 8px 22px -12px rgba(30, 41, 99, .28),
+    0 1px 2px rgba(11, 16, 32, .05);
+}
+
+.btn--secondary:hover,
+.btn--secondary:active,
+.btn--telegram:hover,
+.btn--telegram:active {
+  color: var(--color-primary-active);
+}
+
+@media (hover: hover) {
+  .btn--primary:hover,
+  .btn--glass:hover {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, .06) 40%, rgba(255, 255, 255, 0) 54%),
+      linear-gradient(180deg, rgba(70, 97, 245, .96) 0%, rgba(42, 60, 208, .98) 100%);
+    border-color: rgba(255, 255, 255, .3);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .7),
+      inset 0 -1px 0 rgba(8, 14, 60, .25),
+      0 18px 40px -14px rgba(38, 56, 196, .7),
+      0 3px 8px rgba(11, 16, 32, .1);
+    transform: translateY(-2px);
+  }
+
+  .btn--secondary:hover,
+  .btn--telegram:hover {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .98) 0%, rgba(238, 241, 255, .8) 100%);
+    border-color: rgba(58, 86, 232, .45);
+    box-shadow:
+      inset 0 1px 0 #FFFFFF,
+      0 14px 30px -14px rgba(30, 41, 99, .35),
+      0 2px 4px rgba(11, 16, 32, .06);
+    transform: translateY(-2px);
+  }
+}
+
+/* Нажатие: стекло «проминается» */
+.btn:active,
+.btn--primary:active,
+.btn--glass:active,
+.btn--secondary:active,
+.btn--telegram:active {
+  transform: translateY(0) scale(.97);
+  filter: brightness(.97);
+  transition-duration: 120ms;
+}
+
+.btn--primary:active,
+.btn--glass:active {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .1) 0%, rgba(255, 255, 255, 0) 45%),
+    linear-gradient(180deg, rgba(46, 66, 214, .98) 0%, rgba(32, 48, 176, 1) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .35),
+    inset 0 2px 8px rgba(8, 14, 60, .3),
+    0 4px 12px -6px rgba(38, 56, 196, .5);
+}
+
+.btn--secondary:active,
+.btn--telegram:active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .8),
+    inset 0 2px 6px rgba(30, 41, 99, .12),
+    0 2px 6px -4px rgba(30, 41, 99, .3);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ---------- Демо: целевой вопрос с SVG-стрелкой вместо эмодзи ---------- */
+
+.chat-question {
+  gap: var(--space-2);
+}
+
+.chat-question.is-target {
+  background: linear-gradient(180deg, rgba(64, 90, 236, .95), rgba(38, 56, 196, .97));
+  border-color: rgba(255, 255, 255, .22);
+  box-shadow: var(--glass-edge), 0 8px 20px -10px rgba(38, 56, 196, .55);
+}
+
+.chat-question__icon {
+  flex: none;
+}
+
+.chat-question.is-used .chat-question__icon {
+  display: none;
+}
+
+/* ---------- Блок заявки ---------- */
+
+.lead-request {
+  display: grid;
+  gap: var(--space-5);
+  padding: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+}
+
+.lead-request__steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lead-request__steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.lead-request__steps .icon {
+  flex: none;
+  box-sizing: content-box;
+  padding: 10px;
+  color: var(--color-primary);
+  background: rgba(58, 86, 232, .08);
+  border: 1px solid rgba(58, 86, 232, .14);
+  border-radius: 12px;
+}
+
+.lead-request__note {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Подвал ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--hairline);
+}
+
+/* ---------- Без анимаций для тех, кто их отключил ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .card {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:active,
+  .card:hover {
+    transform: none;
+  }
+}

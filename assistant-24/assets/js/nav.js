@@ -183,20 +183,9 @@ function initStickyCta() {
   updateSticky();
 }
 
-/* ---------- Кнопки тарифов и «Посмотреть, как работает» ---------- */
-function initCtas() {
-  all('pricing-select').forEach((button) => {
-    button.addEventListener('click', () => {
-      const pkg = button.dataset.package;
-      window.dispatchEvent(new CustomEvent('a24:prefill', { detail: { package: pkg } }));
-    });
-  });
-}
-
 export function init() {
   initHeader();
   initActiveLinks();
   initMenu();
   initStickyCta();
-  initCtas();
 }

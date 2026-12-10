@@ -390,24 +390,6 @@ export function init() {
     render(lastView, options);
   }
 
-  /* Кнопка «Хочу такого ассистента» */
-
-  el.cta?.addEventListener('click', () => {
-    if (!lastView) return;
-    window.dispatchEvent(
-      new CustomEvent('a24:prefill', {
-        detail: {
-          niche: state.niche,
-          package: lastView.packageId,
-          calc: {
-            lost: Math.max(0, roundMoney(lastView.result.lost)),
-            payback: lastView.mode === 'normal' ? lastView.paybackText : null,
-          },
-        },
-      }),
-    );
-  });
-
   /* Мини-строка на телефоне */
 
   function setupMini() {

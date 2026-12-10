@@ -4,6 +4,7 @@
 // Только createElement/textContent — никакого innerHTML.
 
 import { CONFIG } from './config.js';
+import { linkFor } from './lead.js';
 import { NBSP, formatMoney, pluralRu, pilotPrice, isPilotActive } from './format.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -45,19 +46,29 @@ function checkIcon() {
 }
 
 function initLinks() {
-  const owner = safeUrl(CONFIG.links?.telegramOwner);
-  all('tg-owner').forEach((link) => {
-    if (owner) link.href = owner;
+  const links = CONFIG.links || {};
+  const set = (name, href) => {
+    const url = safeUrl(href);
+    if (url) all(name).forEach((link) => { link.href = url; });
+  };
+  // Общая ссылка на бота-менеджера заявок (шапка, меню, блок заявки, демо)
+  set('tg-owner', linkFor(links));
+  set('demo-real-bot', linkFor(links, 'demo'));
+  set('calc-cta', linkFor(links, 'calc'));
+  set('pilot-cta', linkFor(links, 'pilot'));
+  all('pricing-select').forEach((link) => {
+    const url = safeUrl(linkFor(links, link.dataset.package));
+    if (url) link.href = url;
   });
-
-  const demoBot = safeUrl(CONFIG.links?.demoBot);
-  if (demoBot) all('demo-real-bot').forEach((link) => { link.href = demoBot; });
+  set('developer-link', links.developer);
 }
 
 function initPricing() {
   const packages = Array.isArray(CONFIG.packages) ? CONFIG.packages : [];
   const pilot = CONFIG.pilot || {};
   const pilotOn = isPilotActive(pilot);
+  // Пилотная цена в карточках — только если pilot.cardDiscount не выключен
+  const discountOnCards = pilotOn && pilot.cardDiscount !== false;
 
   all('price-card').forEach((card) => {
     const pkg = packages.find((item) => item.id === card.dataset.package);
@@ -67,11 +78,11 @@ function initPricing() {
     const old = one('price-old', card);
     const launch = one('price-launch', card);
     if (old) {
-      old.hidden = !pilotOn;
+      old.hidden = !discountOnCards;
       old.replaceChildren(visuallyHidden('Без скидки: '), `${from}${formatMoney(pkg.launch)}`);
     }
     if (launch) {
-      if (pilotOn) {
+      if (discountOnCards) {
         const price = pilotPrice(pkg.launch, pilot.launchDiscount);
         launch.replaceChildren(visuallyHidden('С пилотной скидкой: '), `${from}${formatMoney(price)}`);
       } else {

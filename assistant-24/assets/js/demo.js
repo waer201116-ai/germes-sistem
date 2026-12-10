@@ -13,11 +13,22 @@ function nowTime() {
   return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
 }
 
-/** Убираем ведущий «🔔»: иконка колокольчика уже есть в разметке карточки */
+/** Текст уведомления без ведущего символа колокольчика: иконка уже есть в разметке карточки */
 function stripBell(text) {
-  return String(text || '').replace(/^\s*🔔\s*/u, '');
+  return String(text || '').replace(/^\s*\u{1F514}\s*/u, '');
 }
 
+
+/** Строгая SVG-иконка «стрелка» для целевого вопроса (вместо эмодзи) */
+function targetIcon() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'icon icon--sm chat-question__icon');
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  use.setAttribute('href', 'assets/img/icons.svg#i-arrow-right');
+  svg.append(use);
+  return svg;
+}
 
 export function init() {
   const root = one('demo');
@@ -33,7 +44,6 @@ export function init() {
   const notice = one('demo-notice', root);
   const noticeText = one('demo-notice-text', root);
   const noticeTime = one('demo-notice-time', root);
-  const cta = one('demo-cta', root);
   const realBot = one('demo-real-bot', root);
   if (!tabs.length || !log || !questionsBox) return;
 
@@ -45,6 +55,7 @@ export function init() {
   let timer = 0;
   let noticeTimer = 0;
 
+  const cta = one('demo-cta', root);
   if (cta && demo.ctaLead) cta.textContent = demo.ctaLead;
   if (realBot && demo.ctaRealBot) realBot.textContent = demo.ctaRealBot;
 
@@ -83,7 +94,8 @@ export function init() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = item.target ? 'chat-question is-target' : 'chat-question';
-      btn.textContent = item.q;
+      if (item.target) btn.append(targetIcon());
+      btn.append(document.createTextNode(item.q));
       btn.dataset.index = String(index);
       return btn;
     });
@@ -190,10 +202,6 @@ export function init() {
   resetBtn?.addEventListener('click', () => {
     restart();
     questionsBox.querySelector('.chat-question')?.focus({ preventScroll: true });
-  });
-
-  cta?.addEventListener('click', () => {
-    window.dispatchEvent(new CustomEvent('a24:prefill', { detail: { niche } }));
   });
 
 

@@ -9,7 +9,6 @@ const MODULES = [
   ['hero-chat', () => import('./hero-chat.js')],
   ['demo', () => import('./demo.js')],
   ['calculator', () => import('./calculator.js')],
-  ['lead-cta', () => import('./lead-cta.js')],
 ];
 
 // Признак «JavaScript работает» — для стилей запасных подсказок без JS

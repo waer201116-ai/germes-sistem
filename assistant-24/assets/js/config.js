@@ -6,26 +6,36 @@ export const CONFIG = {
   brand: { name: 'Ассистент 24', botName: 'Ася' },
 
   links: {
-    telegramOwner: 'https://t.me/v310_hermes_bot', // сюда приходят заявки: Telegram с готовым текстом
-    demoBot: 'https://t.me/v310_hermes_bot', // настоящий бот для кнопки в демо
+    orderBot: 'https://t.me/assistant24_order_bot', // бот-менеджер заявок: все кнопки заявки ведут сюда
+    developer: 'https://t.me/Dinarch1k', // прямая связь с разработчиком (подвал)
+    // Метки Deep Link: https://t.me/assistant24_order_bot?start=<метка> — бот понимает, откуда пришёл человек
+    start: {
+      start: 'tarif_start',
+      business: 'tarif_business',
+      pro: 'tarif_pro',
+      pilot: 'pilot',
+      calc: 'calc',
+      demo: 'demo',
+    },
   },
 
   siteUrl: 'https://waer201116-ai.github.io/germes-sistem/assistant-24/', // адрес сайта на GitHub Pages
 
-  pilot: { enabled: true, totalSlots: 10, slotsLeft: 10, launchDiscount: 0.5, freeDays: 14 }, // (подтвердить)
+  // cardDiscount: false — в карточках тарифов полная цена, условия пилота — в отдельной плашке
+  pilot: { enabled: true, totalSlots: 10, slotsLeft: 10, launchDiscount: 0.5, freeDays: 14, cardDiscount: false },
 
   packages: [
     {
-      id: 'start', title: 'Старт', launch: 29900, monthly: 4900, from: false, featured: false,
+      id: 'start', title: 'Старт', launch: 15000, monthly: 4900, from: false, featured: false,
       features: ['Отвечает 24/7 по базе знаний', 'Передаёт сложные вопросы вам'],
     },
     {
-      id: 'business', title: 'Бизнес', launch: 59900, monthly: 7900, from: false, featured: true,
+      id: 'business', title: 'Бизнес', launch: 30000, monthly: 7900, from: false, featured: true,
       features: ['Всё из «Старт»', 'Приём заявок и запись', 'Уведомления менеджеру',
         'Выгрузка в Google Таблицу', 'Напоминания клиентам'],
     },
     {
-      id: 'pro', title: 'Про', launch: 99900, monthly: 12900, from: true, featured: false,
+      id: 'pro', title: 'Про', launch: 55000, monthly: 12900, from: true, featured: false,
       features: ['Всё из «Бизнес»', 'CRM: amoCRM, Битрикс24', 'Каталог и оплата', 'Аналитика'],
     },
   ], // (подтвердить)
@@ -50,7 +60,7 @@ export const CONFIG = {
     },
   },
 
-  // Подписи ниш: для текста заявки и события a24:prefill
+  // Подписи ниш
   niches: {
     services: 'Услуги с записью',
     school: 'Онлайн-школа',
@@ -89,14 +99,14 @@ export const CONFIG = {
             a: 'Улица Садовая, 12, второй этаж, вход со двора. 5 минут пешком от метро.',
           },
           {
-            q: '✅ Запишите меня',
+            q: 'Запишите меня',
             a: 'Готово! Записала вас на субботу, 12:00, маникюр с покрытием. За день пришлю напоминание. Администратор уже получил заявку.',
             target: true,
           },
         ],
         notification: {
           time: '23:14',
-          text: '🔔 Новая запись: маникюр с покрытием, сб 12:00. Клиент: Анна',
+          text: 'Новая запись: маникюр с покрытием, сб 12:00. Клиент: Анна',
         },
       },
       school: {
@@ -118,14 +128,14 @@ export const CONFIG = {
             a: 'Да, рассрочка без переплаты на 6 месяцев — от 4 900 ₽ в месяц.',
           },
           {
-            q: '✅ Хочу на курс',
+            q: 'Хочу на курс',
             a: 'Отлично! Забронировала вам место в потоке, который стартует 15-го. Менеджер пришлёт ссылку на оплату в течение 15 минут.',
             target: true,
           },
         ],
         notification: {
           time: '22:47',
-          text: '🔔 Новая заявка на курс: поток с 15-го, нужна ссылка на оплату. Клиент: Ирина',
+          text: 'Новая заявка на курс: поток с 15-го, нужна ссылка на оплату. Клиент: Ирина',
         },
       },
       shop: {
@@ -147,14 +157,14 @@ export const CONFIG = {
             a: 'По городу — 350 ₽, при заказе от 5 000 ₽ — бесплатно.',
           },
           {
-            q: '✅ Оформить заказ',
+            q: 'Оформить заказ',
             a: 'Оформила: 15 розовых пионов, доставка сегодня к 18:00. Флорист уже получил заказ.',
             target: true,
           },
         ],
         notification: {
           time: '13:05',
-          text: '🔔 Новый заказ: 15 розовых пионов, доставка сегодня к 18:00. Клиент: Ольга',
+          text: 'Новый заказ: 15 розовых пионов, доставка сегодня к 18:00. Клиент: Ольга',
         },
       },
     },

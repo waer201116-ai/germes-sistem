@@ -2,8 +2,8 @@
 // Верх файла — чистые функции без обращения к странице (их импортируют тесты в Node).
 // Вся работа со страницей — только внутри init().
 
-import { CONFIG } from './config.js?v=4';
-import { NBSP, formatNumber, formatMoney, pluralRu, pilotPrice, isPilotActive } from './format.js?v=4';
+import { CONFIG } from './config.js?v=6';
+import { NBSP, formatNumber, formatMoney, pluralRu, pilotPrice, isPilotActive } from './format.js?v=6';
 
 // Общие функции форматирования живут в format.js; здесь они переэкспортируются для тестов и старых импортов
 export { formatNumber, formatMoney, pluralRu, isPilotActive };
@@ -297,6 +297,12 @@ export function init() {
 
   const shown = new Map(); // элемент → { value, frame }
 
+  // Длина строки числа → CSS-переменная --chars: размер шрифта подстраивается так,
+  // чтобы число не переносилось и не выходило за блок (см. premium.css)
+  const setChars = (node, ...texts) => {
+    node.style.setProperty('--chars', String(Math.max(...texts.map((t) => t.length))));
+  };
+
   function setNumber(node, value, format) {
     if (!node) return;
     const prev = shown.get(node);
@@ -308,10 +314,13 @@ export function init() {
     if (instant || prev.value === value) {
       shown.set(node, { value, frame: null });
       node.textContent = format(value);
+      setChars(node, node.textContent);
       return;
     }
 
     const from = prev.value;
+    // На время анимации — по самой длинной из двух строк, чтобы промежуточные числа тоже помещались
+    setChars(node, format(from), format(value));
     const startTime = performance.now();
     const entry = { value, frame: null };
     shown.set(node, entry);
@@ -323,6 +332,7 @@ export function init() {
         entry.frame = window.requestAnimationFrame(step);
       } else {
         entry.frame = null;
+        setChars(node, node.textContent);
       }
     };
     entry.frame = window.requestAnimationFrame(step);

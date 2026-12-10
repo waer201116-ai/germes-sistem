@@ -3,12 +3,12 @@
 // В HTML уже стоят запасные значения для работы без JS; здесь они заменяются значениями из CONFIG.
 // Только createElement/textContent — никакого innerHTML.
 
-import { CONFIG } from './config.js?v=4';
-import { linkFor } from './lead.js?v=4';
-import { NBSP, formatMoney, pluralRu, pilotPrice, isPilotActive } from './format.js?v=4';
+import { CONFIG } from './config.js?v=6';
+import { linkFor } from './lead.js?v=6';
+import { NBSP, formatMoney, pluralRu, pilotPrice, isPilotActive } from './format.js?v=6';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const ICONS = 'assets/img/icons.svg';
+const ICONS = 'assets/img/icons.svg?v=6';
 
 /** Разрешаем только https: и mailto: — защита от случайного javascript: в настройках */
 function safeUrl(url, protocols = ['https:']) {

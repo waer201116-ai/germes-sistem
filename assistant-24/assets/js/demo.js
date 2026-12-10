@@ -2,8 +2,8 @@
 // «Ася печатает…», карточка уведомления после целевого вопроса, «Начать заново».
 // Все тексты — из CONFIG.demo, вывод только через createElement/textContent.
 
-import { CONFIG } from './config.js?v=4';
-import { createMessage, createTyping } from './hero-chat.js?v=4';
+import { CONFIG } from './config.js?v=6';
+import { createMessage, createTyping } from './hero-chat.js?v=6';
 
 const one = (name, root = document) => root.querySelector(`[data-js="${name}"]`);
 const all = (name, root = document) => Array.from(root.querySelectorAll(`[data-js="${name}"]`));
@@ -25,7 +25,7 @@ function targetIcon() {
   svg.setAttribute('class', 'icon icon--sm chat-question__icon');
   svg.setAttribute('aria-hidden', 'true');
   const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-  use.setAttribute('href', 'assets/img/icons.svg#i-arrow-right');
+  use.setAttribute('href', 'assets/img/icons.svg?v=6#i-arrow-right');
   svg.append(use);
   return svg;
 }

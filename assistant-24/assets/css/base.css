@@ -283,7 +283,7 @@ a:active {
   transform: translateY(0);
 }
 
-/* Иконка из спрайта: <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg> */
+/* Иконка из спрайта: <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg?v=6#i-check"></use></svg> */
 .icon {
   display: inline-block;
   flex-shrink: 0;

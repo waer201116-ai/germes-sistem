@@ -3,12 +3,12 @@
 // ошибка одного модуля (даже при загрузке) не ломает остальные.
 
 const MODULES = [
-  ['content', () => import('./content.js')],
-  ['nav', () => import('./nav.js')],
-  ['reveal', () => import('./reveal.js')],
-  ['hero-chat', () => import('./hero-chat.js')],
-  ['demo', () => import('./demo.js')],
-  ['calculator', () => import('./calculator.js')],
+  ['content', () => import('./content.js?v=3')],
+  ['nav', () => import('./nav.js?v=3')],
+  ['reveal', () => import('./reveal.js?v=3')],
+  ['hero-chat', () => import('./hero-chat.js?v=3')],
+  ['demo', () => import('./demo.js?v=3')],
+  ['calculator', () => import('./calculator.js?v=3')],
 ];
 
 // Признак «JavaScript работает» — для стилей запасных подсказок без JS

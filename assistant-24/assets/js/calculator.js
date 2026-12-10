@@ -2,8 +2,8 @@
 // Верх файла — чистые функции без обращения к странице (их импортируют тесты в Node).
 // Вся работа со страницей — только внутри init().
 
-import { CONFIG } from './config.js';
-import { NBSP, formatNumber, formatMoney, pluralRu, pilotPrice, isPilotActive } from './format.js';
+import { CONFIG } from './config.js?v=3';
+import { NBSP, formatNumber, formatMoney, pluralRu, pilotPrice, isPilotActive } from './format.js?v=3';
 
 // Общие функции форматирования живут в format.js; здесь они переэкспортируются для тестов и старых импортов
 export { formatNumber, formatMoney, pluralRu, isPilotActive };

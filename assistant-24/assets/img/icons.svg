@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Спрайт иконок «Ассистент 24» (4_Дизайн.md §6): линейные, 24×24, линия 1.75, цвет currentColor.
+       Использование: <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg> -->
+
+  <!-- Ночь -->
+  <symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>
+  </g></symbol>
+
+  <!-- Часы -->
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 7v5l3 2"/>
+  </g></symbol>
+
+  <!-- Повтор: одни и те же вопросы -->
+  <symbol id="i-repeat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 2.5l3 3-3 3"/>
+    <path d="M4 11.5v-1a5 5 0 0 1 5-5h11"/>
+    <path d="M7 21.5l-3-3 3-3"/>
+    <path d="M20 12.5v1a5 5 0 0 1-5 5H4"/>
+  </g></symbol>
+
+  <!-- Телефон -->
+  <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="2.5" width="12" height="19" rx="2.5"/>
+    <path d="M11 18h2"/>
+  </g></symbol>
+
+  <!-- Чат -->
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5.5 3h12A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-5 4.5V16h-.5A2.5 2.5 0 0 1 3 13.5v-8A2.5 2.5 0 0 1 5.5 3z"/>
+    <path d="M8 8.5h8M8 12h5"/>
+  </g></symbol>
+
+  <!-- Календарь -->
+  <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>
+    <path d="M3.5 10h17M8 3v4M16 3v4"/>
+  </g></symbol>
+
+  <!-- Колокольчик -->
+  <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9.5a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4s2-1.5 2-6.5z"/>
+    <path d="M10 19.5a2.2 2.2 0 0 0 4 0"/>
+  </g></symbol>
+
+  <!-- Таблица -->
+  <symbol id="i-table" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.5" y="4" width="17" height="16" rx="2.5"/>
+    <path d="M3.5 9.5h17M3.5 14.75h17M9.5 9.5V20"/>
+  </g></symbol>
+
+  <!-- Человек: позвать сотрудника -->
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8" r="4"/>
+    <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>
+  </g></symbol>
+
+  <!-- Щит: данные -->
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/>
+    <path d="M9 12l2 2 4-4"/>
+  </g></symbol>
+
+  <!-- Молния: быстро -->
+  <symbol id="i-zap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12z"/>
+  </g></symbol>
+
+  <!-- Галочка -->
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 12.5l5 5 10-11"/>
+  </g></symbol>
+
+  <!-- Крестик -->
+  <symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 6l12 12M18 6L6 18"/>
+  </g></symbol>
+
+  <!-- Плюс -->
+  <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14M5 12h14"/>
+  </g></symbol>
+
+  <!-- Стрелка вправо -->
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 12h15M13.5 6l6 6-6 6"/>
+  </g></symbol>
+
+  <!-- Стрелка вниз -->
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 4.5v15M6 13.5l6 6 6-6"/>
+  </g></symbol>
+
+  <!-- Уголок вниз: выпадающий список -->
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9l6 6 6-6"/>
+  </g></symbol>
+
+  <!-- Telegram -->
+  <symbol id="i-telegram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21.5 3.5L2.5 10.8 9 13.3l8.2 6.7z"/>
+    <path d="M9 13.3L16 8"/>
+    <path d="M9 13.3l1.2 6 3-3.2"/>
+  </g></symbol>
+
+  <!-- Звезда: популярный выбор -->
+  <symbol id="i-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/>
+  </g></symbol>
+
+  <!-- Ниша «Услуги с записью»: ножницы -->
+  <symbol id="i-scissors" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="6" cy="6" r="2.75"/>
+    <circle cx="6" cy="18" r="2.75"/>
+    <path d="M8.2 16.3L20 5M8.2 7.7l3.6 3.4M14.6 13.4L20 19"/>
+  </g></symbol>
+
+  <!-- Ниша «Онлайн-школа»: шапка выпускника -->
+  <symbol id="i-graduation" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/>
+    <path d="M6.5 11.8V16c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.2"/>
+    <path d="M21.5 9.5v5"/>
+  </g></symbol>
+
+  <!-- Ниша «Магазин с доставкой»: коробка -->
+  <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/>
+    <path d="M3.5 7.5L12 12l8.5-4.5M12 12v9M7.75 5.25l8.5 4.5"/>
+  </g></symbol>
+
+  <!-- Ниша «Магазин с доставкой»: цветок -->
+  <symbol id="i-flower" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 12.5a4 4 0 0 1-4-4c0-2 1.5-3 2-4.5.7 1 1.3 1.5 2 1.5s1.3-.5 2-1.5c.5 1.5 2 2.5 2 4.5a4 4 0 0 1-4 4z"/>
+    <path d="M12 12.5V21"/>
+    <path d="M12 18c-2.5 0-4.5-1.5-5-4 2.5 0 4.5 1.5 5 4z"/>
+  </g></symbol>
+
+  <!-- Меню (бургер) -->
+  <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 7h16M4 12h16M4 17h16"/>
+  </g></symbol>
+
+  <!-- Ошибка поля: «!» в круге -->
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 7.5V13M12 16.5h.01"/>
+  </g></symbol>
+
+  <!-- Подсказка: «?» в круге -->
+  <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8h.01"/>
+  </g></symbol>
+
+  <!-- Начать заново -->
+  <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5"/>
+    <path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/>
+  </g></symbol>
+</svg>

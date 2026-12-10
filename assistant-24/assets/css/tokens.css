@@ -1,0 +1,83 @@
+/* Токены дизайна «Ассистент 24» — источник: 4_Дизайн.md §13.
+   Меняйте значения здесь, а не в остальных файлах стилей. */
+
+:root {
+  /* Цвета: нейтральные */
+  --color-bg: #FFFFFF;
+  --color-surface: #F6F7FB;
+  --color-surface-2: #EEF1F8;
+  --color-border: #E2E8F0;
+  --color-border-strong: #7C8BA1;
+  --color-ink: #0F172A;
+  --color-text-2: #475569;
+  --color-text-muted: #5B6B82;
+
+  /* Цвета: основной акцент */
+  --color-primary: #3A56E8;
+  --color-primary-hover: #2E47D1;
+  --color-primary-active: #2340C4;
+  --color-primary-soft: #EEF1FF;
+
+  /* Цвета: тёплый акцент (только вокруг Аси и в плашке пилота) */
+  --color-warm: #FFB59E;
+  --color-warm-soft: #FFF1EC;
+  --color-warm-ink: #B4442A;
+
+  /* Цвета: состояния */
+  --color-success: #15803D;
+  --color-success-soft: #ECFDF3;
+  --color-error: #DC2626;
+  --color-error-soft: #FEF2F2;
+  --color-warning: #B45309;
+
+  /* Шрифт */
+  --font-sans: "Manrope", "Manrope Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-display: clamp(2.125rem, 1.59rem + 2.39vw, 3.5rem);
+  --fs-h2: clamp(1.75rem, 1.46rem + 1.3vw, 2.5rem);
+  --fs-h3: clamp(1.25rem, 1.15rem + 0.43vw, 1.5rem);
+  --fs-lead: clamp(1.0625rem, 0.99rem + 0.33vw, 1.25rem);
+  --fs-body: clamp(1rem, 0.98rem + 0.11vw, 1.0625rem);
+  --fs-small: 0.875rem;
+  --fs-caption: 0.75rem;
+  --fs-price: clamp(2rem, 1.8rem + 0.87vw, 2.5rem);
+
+  /* Отступы */
+  --space-1: 0.25rem;  --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.5rem;   --space-6: 2rem;    --space-7: 3rem;    --space-8: 4rem;
+  --space-9: 6rem;     --space-10: 7rem;
+  --section-pad: clamp(4rem, 2.9rem + 4.8vw, 7rem);
+  --container: 1200px;
+  --container-narrow: 760px;
+
+  /* Радиусы */
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-xl: 28px; --radius-pill: 999px;
+
+  /* Тени */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06), 0 1px 3px rgba(15, 23, 42, .04);
+  --shadow-md: 0 4px 12px rgba(30, 41, 99, .08), 0 2px 4px rgba(30, 41, 99, .04);
+  --shadow-lg: 0 20px 48px rgba(30, 41, 99, .14), 0 6px 16px rgba(30, 41, 99, .06);
+  --shadow-focus: 0 0 0 3px rgba(58, 86, 232, .35);
+
+  /* Анимации */
+  --dur-fast: 150ms; --dur-base: 250ms; --dur-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Компоненты */
+  --header-h: 64px;
+  --tap-min: 44px;
+
+  /* Сетка (4_Дизайн.md §4.1): телефон — 4 колонки, промежуток 16 px, поля 20 px */
+  --grid-cols: 4;
+  --gutter: 16px;
+  --page-pad: 20px;
+}
+
+@media (min-width: 600px) {
+  :root { --grid-cols: 8; --gutter: 24px; --page-pad: 32px; }
+}
+
+@media (min-width: 900px) {
+  :root { --header-h: 72px; --grid-cols: 12; --page-pad: 40px; }
+}

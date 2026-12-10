@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>Ассистент 24 — ИИ-ассистент в Telegram для вашего бизнеса</title>
+  <meta name="description" content="Ассистент отвечает клиентам 24/7 по вашей базе знаний, принимает заявки и присылает их в Telegram. Посмотрите демо и посчитайте выгоду.">
+  <link rel="canonical" href="https://waer201116-ai.github.io/germes-sistem/assistant-24/">
+  <meta name="theme-color" content="#3A56E8">
+
+  <!-- Open Graph и Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ассистент 24">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://waer201116-ai.github.io/germes-sistem/assistant-24/">
+  <meta property="og:title" content="Ассистент 24 — ИИ-ассистент в Telegram для вашего бизнеса">
+  <meta property="og:description" content="Ассистент отвечает клиентам 24/7 по вашей базе знаний, принимает заявки и присылает их в Telegram. Посмотрите демо и посчитайте выгоду.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ассистент 24 — ИИ-ассистент в Telegram для вашего бизнеса">
+  <meta name="twitter:description" content="Ассистент отвечает клиентам 24/7 по вашей базе знаний, принимает заявки и присылает их в Telegram.">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=2">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=2">
+  <link rel="stylesheet" href="assets/css/base.css?v=2">
+  <link rel="stylesheet" href="assets/css/layout.css?v=2">
+  <link rel="stylesheet" href="assets/css/components.css?v=2">
+  <link rel="stylesheet" href="assets/css/sections.css?v=2">
+
+  <script type="module" src="assets/js/main.js?v=2"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Ассистент 24",
+    "description": "ИИ-ассистенты в Telegram для малого и среднего бизнеса: отвечают клиентам 24/7, принимают заявки и присылают их владельцу.",
+    "url": "https://waer201116-ai.github.io/germes-sistem/assistant-24/",
+    "logo": "https://waer201116-ai.github.io/germes-sistem/assistant-24/assets/img/favicon.svg",
+    "sameAs": ["https://t.me/v310_hermes_bot"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "А если ИИ ответит клиенту ерунду?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Ася отвечает только по вашей базе знаний. Если ответа там нет — честно говорит об этом и передаёт вопрос вам или администратору." }
+      },
+      {
+        "@type": "Question",
+        "name": "Это сложно внедрять?",
+        "acceptedAnswer": { "@type": "Answer", "text": "От вас — один созвон и ваш прайс или документы. Остальное делаем мы. Запуск за 5–7 рабочих дней." }
+      },
+      {
+        "@type": "Question",
+        "name": "Не дорого?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Посчитайте в калькуляторе, сколько вы теряете уже сейчас. А для первых клиентов есть пилот за полцены." }
+      },
+      {
+        "@type": "Question",
+        "name": "Клиенты не любят ботов.",
+        "acceptedAnswer": { "@type": "Answer", "text": "Ася общается вежливо и по-человечески, а клиент в любой момент может попросить живого сотрудника." }
+      },
+      {
+        "@type": "Question",
+        "name": "Что, если не подойдёт?",
+        "acceptedAnswer": { "@type": "Answer", "text": "В пилоте первые 14 дней бесплатные — можно отказаться." }
+      },
+      {
+        "@type": "Question",
+        "name": "Мои клиенты не в Telegram.",
+        "acceptedAnswer": { "@type": "Answer", "text": "Сейчас работаем с Telegram. Другие каналы обсуждаем в пакете «Про»." }
+      },
+      {
+        "@type": "Question",
+        "name": "Что с данными моих клиентов?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Данные используются только для работы вашего ассистента и не передаются третьим лицам." }
+      },
+      {
+        "@type": "Question",
+        "name": "Сколько стоит работа ИИ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Уже входит в ежемесячную плату — никаких неожиданных счетов." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <!-- ===================== Шапка (ТЗ 7.1) ===================== -->
+  <header class="site-header" data-js="header">
+    <div class="container site-header__inner">
+      <a class="logo" href="#top" aria-label="Ассистент 24 — наверх">
+        <img class="logo__mark" src="assets/img/favicon.svg" width="32" height="32" alt="">
+        <span class="logo__text">Ассистент 24</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основное меню">
+        <ul class="site-nav__list" role="list">
+          <li><a class="site-nav__link" href="#how" data-js="nav-link">Как работает</a></li>
+          <li><a class="site-nav__link" href="#demo" data-js="nav-link">Демо</a></li>
+          <li><a class="site-nav__link" href="#calculator" data-js="nav-link">Калькулятор</a></li>
+          <li><a class="site-nav__link" href="#pricing" data-js="nav-link">Цены</a></li>
+          <li><a class="site-nav__link" href="#faq" data-js="nav-link">Вопросы</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--telegram site-header__tg" href="https://t.me/v310_hermes_bot" target="_blank" rel="noopener" data-js="tg-owner">
+        <svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-telegram"></use></svg>
+        <span class="site-header__tg-text">Написать в Telegram</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-js="nav-toggle">
+        <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-menu"></use></svg>
+        <span class="visually-hidden">Открыть меню</span>
+      </button>
+    </div>
+
+    <!-- Мобильное меню (< 900 px): панель на весь экран. JS снимает hidden и ставит is-open -->
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Меню" data-js="nav-menu" hidden>
+      <div class="mobile-menu__top">
+        <a class="logo" href="#top" data-js="nav-link">
+          <img class="logo__mark" src="assets/img/favicon.svg" width="32" height="32" alt="">
+          <span class="logo__text">Ассистент 24</span>
+        </a>
+        <button class="nav-close" type="button" data-js="nav-close">
+          <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-x"></use></svg>
+          <span class="visually-hidden">Закрыть меню</span>
+        </button>
+      </div>
+      <nav class="mobile-menu__nav" aria-label="Меню на телефоне">
+        <ul class="mobile-menu__list" role="list">
+          <li><a class="mobile-menu__link" href="#how" data-js="nav-link">Как работает</a></li>
+          <li><a class="mobile-menu__link" href="#demo" data-js="nav-link">Демо</a></li>
+          <li><a class="mobile-menu__link" href="#calculator" data-js="nav-link">Калькулятор</a></li>
+          <li><a class="mobile-menu__link" href="#pricing" data-js="nav-link">Цены</a></li>
+          <li><a class="mobile-menu__link" href="#faq" data-js="nav-link">Вопросы</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-menu__actions">
+        <a class="btn btn--primary btn--lg btn--block" href="#lead" data-js="nav-link">Оставить заявку</a>
+        <a class="btn btn--telegram btn--lg btn--block" href="https://t.me/v310_hermes_bot" target="_blank" rel="noopener" data-js="tg-owner">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-telegram"></use></svg>
+          Написать в Telegram
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ===================== Первый экран (ТЗ 7.2) ===================== -->
+    <section class="section section--hero hero" id="hero" aria-labelledby="hero-title">
+      <div class="container grid grid--align-center">
+        <div class="hero__text md-span-7">
+          <p class="badge">ИИ-ассистент в Telegram для бизнеса</p>
+          <h1 class="text-display hero__title" id="hero-title">Ассистент, который отвечает вашим клиентам 24/7, пока вы занимаетесь бизнесом</h1>
+          <p class="text-lead hero__lead">Отвечает по вашей базе знаний, принимает заявки и присылает их вам в Telegram готовыми. Без новых сотрудников.</p>
+          <div class="actions hero__actions">
+            <a class="btn btn--primary btn--lg" href="#demo" data-js="cta-demo">Посмотреть, как работает</a>
+            <a class="btn btn--secondary btn--lg" href="#calculator">Рассчитать выгоду</a>
+          </div>
+          <ul class="hero__facts" role="list">
+            <li class="hero__fact">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-zap"></use></svg>
+              Отвечает за секунды
+            </li>
+            <li class="hero__fact">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-moon"></use></svg>
+              Работает ночью и в выходные
+            </li>
+            <li class="hero__fact">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-user"></use></svg>
+              Зовёт человека, если не знает ответа
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__visual md-span-5">
+          <img class="hero__asya" src="assets/img/asya.svg" width="200" height="200" alt="">
+          <div class="chat chat--hero">
+            <div class="chat__header">
+              <img class="chat__avatar" src="assets/img/asya.svg" width="40" height="40" alt="">
+              <div class="chat__who">
+                <p class="chat__name">Ася</p>
+                <p class="chat__status">онлайн</p>
+              </div>
+            </div>
+            <!-- Иллюстрация: скрыта от экранных дикторов (содержание дублируется в демо).
+                 Статичный диалог — вариант без JS и при prefers-reduced-motion; hero-chat.js заменяет его -->
+            <div class="chat__feed chat__feed--hero" aria-hidden="true" data-js="hero-chat">
+              <div class="msg msg--client">
+                <p class="msg__bubble">Сколько стоит маникюр?</p>
+                <span class="msg__time">23:12</span>
+              </div>
+              <div class="msg msg--bot">
+                <p class="msg__bubble">Маникюр с покрытием гель-лаком — 2&nbsp;200&nbsp;₽, без покрытия — 1&nbsp;200&nbsp;₽. Подобрать свободное время?</p>
+                <span class="msg__time">23:12</span>
+              </div>
+              <div class="msg msg--client">
+                <p class="msg__bubble">Есть пионы?</p>
+                <span class="msg__time">07:05</span>
+              </div>
+              <div class="msg msg--bot">
+                <p class="msg__bubble">Да, сегодня есть розовые и белые пионы. Букет из 15 штук — 4&nbsp;500&nbsp;₽.</p>
+                <span class="msg__time">07:05</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Боли (ТЗ 7.3) ===================== -->
+    <section class="section section--alt pains" id="pains" aria-labelledby="pains-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <h2 class="text-h2" id="pains-title">Знакомо?</h2>
+        </div>
+        <ul class="cards" role="list">
+          <li class="card card--pain">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-moon"></use></svg></span>
+            <h3 class="text-h3 card__title">Заявки теряются ночью и в выходные</h3>
+            <p class="card__text">Клиент написал в 23:00, ответ пришёл утром. К этому времени он уже записался к конкуренту.</p>
+          </li>
+          <li class="card card--pain">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-repeat"></use></svg></span>
+            <h3 class="text-h3 card__title">Одни и те же вопросы весь день</h3>
+            <p class="card__text">Цена, адрес, свободное время, сроки. Администратор отвечает на это десятки раз вместо того, чтобы работать с клиентами.</p>
+          </li>
+          <li class="card card--pain">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-phone"></use></svg></span>
+            <h3 class="text-h3 card__title">Вы сами живёте в телефоне</h3>
+            <p class="card__text">Без вас ничего не происходит, а отдохнуть или заняться развитием не получается.</p>
+          </li>
+        </ul>
+        <p class="pains__bridge text-lead">Ассистент 24 берёт это на себя.</p>
+      </div>
+    </section>
+
+    <!-- ===================== Как работает (ТЗ 7.4) ===================== -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="text-h2" id="how-title">Запуск в три шага</h2>
+        </div>
+        <ol class="steps" role="list">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">1</span>
+            <h3 class="text-h3 step__title">Вы рассказываете о бизнесе</h3>
+            <p class="step__text">Один созвон и ваш прайс, ответы на частые вопросы, правила записи.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">2</span>
+            <h3 class="text-h3 step__title">Мы обучаем Асю</h3>
+            <!-- Срок запуска (подтвердить) -->
+            <p class="step__text">Настраиваем ассистента под ваш бизнес и проверяем его на реальных вопросах. Запуск за 5–7 рабочих дней.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">3</span>
+            <h3 class="text-h3 step__title">Вы получаете заявки</h3>
+            <p class="step__text">Ася отвечает клиентам 24/7, а готовые заявки приходят вам в Telegram.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== Демо (ТЗ 7.5) ===================== -->
+    <section class="section section--alt demo" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <h2 class="text-h2" id="demo-title">Попробуйте сами</h2>
+          <p class="text-lead">Выберите ваш тип бизнеса и задайте вопрос. Это пример — ваш ассистент будет знать ваш прайс и ваши правила.</p>
+        </div>
+
+        <noscript><p class="no-js-note">Включите JavaScript, чтобы попробовать</p></noscript>
+
+        <div class="grid grid--align-start demo__layout" data-js="demo">
+          <!-- Вкладки ниш: ARIA tabs. Все вкладки управляют одной панелью #demo-panel; demo.js меняет aria-labelledby панели -->
+          <div class="demo__tabs md-span-5" role="tablist" aria-label="Тип бизнеса" data-js="demo-tabs">
+            <button class="demo-tab is-active" type="button" role="tab" id="demo-tab-services" aria-selected="true" aria-controls="demo-panel" tabindex="0" data-js="demo-tab" data-niche="services">
+              <svg class="icon demo-tab__icon" aria-hidden="true"><use href="assets/img/icons.svg#i-scissors"></use></svg>
+              <span class="demo-tab__title">Услуги с записью</span>
+              <span class="demo-tab__benefit">Записывает клиентов даже ночью и в выходные</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="demo-tab-school" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-js="demo-tab" data-niche="school">
+              <svg class="icon demo-tab__icon" aria-hidden="true"><use href="assets/img/icons.svg#i-graduation"></use></svg>
+              <span class="demo-tab__title">Онлайн-школа</span>
+              <span class="demo-tab__benefit">Рассказывает о программе и собирает заявки на курс</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="demo-tab-shop" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-js="demo-tab" data-niche="shop">
+              <svg class="icon demo-tab__icon" aria-hidden="true"><use href="assets/img/icons.svg#i-box"></use></svg>
+              <span class="demo-tab__title">Магазин с доставкой</span>
+              <span class="demo-tab__benefit">Принимает заказы и отвечает про доставку</span>
+            </button>
+          </div>
+
+          <div class="demo__panel md-span-7" role="tabpanel" id="demo-panel" aria-labelledby="demo-tab-services" data-js="demo-panel">
+            <div class="chat chat--demo">
+              <div class="chat__header">
+                <img class="chat__avatar" src="assets/img/asya.svg" width="40" height="40" alt="">
+                <div class="chat__who">
+                  <p class="chat__name">Ася</p>
+                  <p class="chat__status">онлайн</p>
+                </div>
+                <p class="chat__company" data-js="demo-company">Студия красоты „Лаванда“ (пример)</p>
+              </div>
+              <!-- Лента: demo.js добавляет сообщения .msg; новые сообщения объявляются экранными дикторами -->
+              <div class="chat__feed" role="log" aria-live="polite" aria-label="Переписка с Асей" data-js="demo-log"></div>
+              <!-- Кнопки-вопросы: создаёт demo.js -->
+              <div class="chat__questions" role="group" aria-label="Вопросы Асе" data-js="demo-questions"></div>
+              <div class="chat__footer">
+                <button class="btn btn--quiet btn--sm" type="button" data-js="demo-reset">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-refresh"></use></svg>
+                  Начать заново
+                </button>
+              </div>
+            </div>
+
+            <!-- Карточка уведомления: появляется после целевого вопроса (✅) -->
+            <div class="demo-notice" data-js="demo-notice" hidden>
+              <p class="demo-notice__title">Так заявка выглядит у вас в Telegram</p>
+              <div class="notice">
+                <svg class="icon notice__icon" aria-hidden="true"><use href="assets/img/icons.svg#i-bell"></use></svg>
+                <p class="notice__text" data-js="demo-notice-text"></p>
+                <span class="notice__time tabular-nums" data-js="demo-notice-time"></span>
+              </div>
+              <div class="actions demo-notice__actions">
+                <a class="btn btn--primary" href="https://t.me/v310_hermes_bot?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%98%D0%98-%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0%20(%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%C2%AB%D0%90%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%2024%C2%BB)." target="_blank" rel="noopener" data-js="demo-cta">Хочу такого ассистента</a>
+                <a class="btn btn--secondary" href="https://t.me/v310_hermes_bot" target="_blank" rel="noopener" data-js="demo-real-bot">Попробовать настоящего бота в Telegram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Калькулятор (ТЗ 7.6, раздел 8) ===================== -->
+    <section class="section calculator" id="calculator" aria-labelledby="calc-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="text-h2" id="calc-title">Посчитайте, сколько вы теряете</h2>
+          <p class="text-lead">Подставьте свои цифры: калькулятор покажет, сколько выручки уходит без ответа и за сколько окупится ассистент.</p>
+        </div>
+
+        <noscript><p class="no-js-note">Включите JavaScript, чтобы попробовать</p></noscript>
+
+        <div class="grid grid--align-start calc" data-js="calc">
+          <div class="calc__inputs md-span-7">
+            <!-- Тип бизнеса: radio-сегменты, перезаписывают 4 поля значениями пресета -->
+            <fieldset class="segmented" data-js="calc-niche">
+              <legend class="segmented__legend">Тип бизнеса</legend>
+              <div class="segmented__options">
+                <label class="segmented__option">
+                  <input class="segmented__input" type="radio" name="calc-niche" value="services" checked>
+                  <span class="segmented__label">Услуги с записью</span>
+                </label>
+                <label class="segmented__option">
+                  <input class="segmented__input" type="radio" name="calc-niche" value="school">
+                  <span class="segmented__label">Онлайн-школа</span>
+                </label>
+                <label class="segmented__option">
+                  <input class="segmented__input" type="radio" name="calc-niche" value="shop">
+                  <span class="segmented__label">Магазин с доставкой</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Обращений в день: 1–200, шаг 1 -->
+            <div class="range-field" data-js="calc-field" data-field="requests">
+              <div class="range-field__head">
+                <label class="range-field__label" id="calc-requests-label" for="calc-requests-range">Обращений в день</label>
+                <output class="range-field__value tabular-nums" for="calc-requests-range" aria-hidden="true" data-js="calc-value" data-field="requests">15</output>
+              </div>
+              <div class="range-field__controls">
+                <input class="range" id="calc-requests-range" type="range" min="1" max="200" step="1" value="15" aria-valuetext="15 обращений в день" data-js="calc-range" data-field="requests">
+                <input class="input input--number tabular-nums" id="calc-requests" type="number" inputmode="numeric" min="1" max="200" step="1" value="15" aria-labelledby="calc-requests-label" data-js="calc-input" data-field="requests">
+              </div>
+            </div>
+
+            <!-- Доля без быстрого ответа: 5–80 %, шаг 5 -->
+            <div class="range-field" data-js="calc-field" data-field="unansweredPct">
+              <div class="range-field__head">
+                <label class="range-field__label" id="calc-unanswered-label" for="calc-unanswered-range">Доля обращений без быстрого ответа, %</label>
+                <details class="hint">
+                  <summary class="hint__toggle"><span aria-hidden="true">?</span><span class="visually-hidden">Что это значит?</span></summary>
+                  <p class="hint__text text-small" id="calc-unanswered-hint">Сообщения, на которые никто не ответил в течение 15 минут: ночью, в выходные, когда все заняты</p>
+                </details>
+                <output class="range-field__value tabular-nums" for="calc-unanswered-range" aria-hidden="true" data-js="calc-value" data-field="unansweredPct">30&nbsp;%</output>
+              </div>
+              <div class="range-field__controls">
+                <input class="range" id="calc-unanswered-range" type="range" min="5" max="80" step="5" value="30" aria-valuetext="30 процентов" aria-describedby="calc-unanswered-hint" data-js="calc-range" data-field="unansweredPct">
+                <input class="input input--number tabular-nums" id="calc-unanswered" type="number" inputmode="numeric" min="5" max="80" step="5" value="30" aria-labelledby="calc-unanswered-label" aria-describedby="calc-unanswered-hint" data-js="calc-input" data-field="unansweredPct">
+              </div>
+            </div>
+
+            <!-- Покупают: 1–80 %, шаг 1 -->
+            <div class="range-field" data-js="calc-field" data-field="conversionPct">
+              <div class="range-field__head">
+                <label class="range-field__label" id="calc-conversion-label" for="calc-conversion-range">Сколько из обратившихся покупают, %</label>
+                <output class="range-field__value tabular-nums" for="calc-conversion-range" aria-hidden="true" data-js="calc-value" data-field="conversionPct">40&nbsp;%</output>
+              </div>
+              <div class="range-field__controls">
+                <input class="range" id="calc-conversion-range" type="range" min="1" max="80" step="1" value="40" aria-valuetext="40 процентов" data-js="calc-range" data-field="conversionPct">
+                <input class="input input--number tabular-nums" id="calc-conversion" type="number" inputmode="numeric" min="1" max="80" step="1" value="40" aria-labelledby="calc-conversion-label" data-js="calc-input" data-field="conversionPct">
+              </div>
+            </div>
+
+            <!-- Средний чек: 500–100 000 ₽, шаг 500 -->
+            <div class="range-field" data-js="calc-field" data-field="avgCheck">
+              <div class="range-field__head">
+                <label class="range-field__label" id="calc-check-label" for="calc-check-range">Средний чек, ₽</label>
+                <output class="range-field__value tabular-nums" for="calc-check-range" aria-hidden="true" data-js="calc-value" data-field="avgCheck">2&nbsp;500&nbsp;₽</output>
+              </div>
+              <div class="range-field__controls">
+                <input class="range" id="calc-check-range" type="range" min="500" max="100000" step="500" value="2500" aria-valuetext="2 500 рублей" data-js="calc-range" data-field="avgCheck">
+                <input class="input input--number tabular-nums" id="calc-check" type="number" inputmode="numeric" min="500" max="100000" step="500" value="2500" aria-labelledby="calc-check-label" data-js="calc-input" data-field="avgCheck">
+              </div>
+            </div>
+
+            <!-- Пакет: Старт / Бизнес / Про -->
+            <fieldset class="segmented" data-js="calc-package">
+              <legend class="segmented__legend">Пакет</legend>
+              <div class="segmented__options">
+                <label class="segmented__option">
+                  <input class="segmented__input" type="radio" name="calc-package" value="start">
+                  <span class="segmented__label">Старт</span>
+                </label>
+                <label class="segmented__option">
+                  <input class="segmented__input" type="radio" name="calc-package" value="business" checked>
+                  <span class="segmented__label">Бизнес</span>
+                </label>
+                <label class="segmented__option">
+                  <input class="segmented__input" type="radio" name="calc-package" value="pro">
+                  <span class="segmented__label">Про</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Результат. Значения в HTML — расчёт для пресета «Услуги с записью» и пакета «Бизнес» (К1) -->
+          <div class="calc__result md-span-5">
+            <div class="calc-result" id="calc-result" data-js="calc-result">
+              <p class="calc-result__label">Сейчас вы теряете</p>
+              <p class="calc-result__lost text-price tabular-nums"><span data-js="calc-lost">около 135&nbsp;000&nbsp;₽</span> <span class="calc-result__unit">в месяц</span></p>
+
+              <dl class="calc-result__rows">
+                <div class="calc-result__row" data-js="calc-row-recovered">
+                  <dt>Ася вернёт</dt>
+                  <dd class="tabular-nums" data-js="calc-recovered">около 68&nbsp;000&nbsp;₽ в месяц</dd>
+                </div>
+                <div class="calc-result__row" data-js="calc-row-hours">
+                  <dt>Сэкономит</dt>
+                  <dd class="tabular-nums" data-js="calc-hours">16 часов работы сотрудника</dd>
+                </div>
+                <div class="calc-result__row" data-js="calc-row-payback">
+                  <dt>Окупится</dt>
+                  <dd data-js="calc-payback">примерно за 1 месяц</dd>
+                </div>
+                <div class="calc-result__row" data-js="calc-row-year">
+                  <dt>За первый год</dt>
+                  <dd class="tabular-nums" data-js="calc-year">около 655&nbsp;000&nbsp;₽ выгоды</dd>
+                </div>
+              </dl>
+
+              <p class="calc-result__pilot text-small" data-js="calc-pilot">С пилотной скидкой окупаемость — меньше чем за месяц</p>
+
+              <!-- Особые случаи (ТЗ 8.6): текст и кнопка «Посчитать для „Старт“» -->
+              <p class="calc-result__message" data-js="calc-message" hidden></p>
+              <button class="btn btn--secondary btn--block calc-result__switch" type="button" data-js="calc-switch-start" hidden>Посчитать для „Старт“</button>
+
+              <a class="btn btn--primary btn--lg btn--block" href="https://t.me/v310_hermes_bot?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%98%D0%98-%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0%20(%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%C2%AB%D0%90%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%2024%C2%BB)." target="_blank" rel="noopener" data-js="calc-cta">Обсудить расчёт в Telegram</a>
+              <p class="calc-result__note text-small">Это оценка по средним значениям, а не гарантия результата.</p>
+
+              <!-- Объявление для экранных дикторов: calculator.js пишет сюда итог не чаще раза в 500 мс -->
+              <p class="visually-hidden" aria-live="polite" aria-atomic="true" data-js="calc-live"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Плавающая мини-строка на телефоне (желательно, ТЗ 8.6): показывает calculator.js -->
+        <a class="calc-mini" href="#calc-result" data-js="calc-mini" hidden>Теряете ≈ <span class="tabular-nums" data-js="calc-mini-value">135&nbsp;000&nbsp;₽</span>/мес <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <!-- ===================== Что умеет Ася (ТЗ 7.7) ===================== -->
+    <section class="section section--alt features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="text-h2" id="features-title">Что умеет Ася</h2>
+        </div>
+
+        <ul class="cards features__grid" role="list">
+          <li class="card card--feature">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-chat"></use></svg></span>
+            <h3 class="text-h3 card__title">Отвечает своими словами</h3>
+            <p class="card__text">Понимает вопросы клиентов, как бы они их ни сформулировали.</p>
+          </li>
+          <li class="card card--feature">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-calendar"></use></svg></span>
+            <h3 class="text-h3 card__title">Принимает заявки и запись</h3>
+            <p class="card__text">Уточняет детали и записывает клиента на свободное время.</p>
+          </li>
+          <li class="card card--feature">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-telegram"></use></svg></span>
+            <h3 class="text-h3 card__title">Присылает заявки вам в Telegram</h3>
+            <p class="card__text">Готовая заявка с контактом клиента приходит сразу.</p>
+          </li>
+          <li class="card card--feature">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-bell"></use></svg></span>
+            <h3 class="text-h3 card__title">Напоминает клиентам о записи</h3>
+            <p class="card__text">Клиенты реже забывают о визите и не срывают запись.</p>
+          </li>
+          <li class="card card--feature">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-user"></use></svg></span>
+            <h3 class="text-h3 card__title">Зовёт человека, если не знает ответа</h3>
+            <p class="card__text">Передаёт сложный вопрос вам или администратору.</p>
+          </li>
+          <li class="card card--feature">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-table"></use></svg></span>
+            <h3 class="text-h3 card__title">Сохраняет заявки в Google Таблицу</h3>
+            <p class="card__text">Все обращения собраны в одном месте, ничего не теряется.</p>
+          </li>
+        </ul>
+
+        <!-- Сравнение. На телефоне Ф3 превращает строки в карточки по критериям (подписи — из data-label) -->
+        <div class="compare">
+          <h3 class="text-h3 compare__title" id="compare-title">Менеджер, кнопочный бот или Ассистент 24</h3>
+          <div class="compare__wrap">
+            <table class="compare__table" aria-labelledby="compare-title">
+              <thead>
+                <tr>
+                  <th scope="col"><span class="visually-hidden">Критерий</span></th>
+                  <th scope="col">Менеджер</th>
+                  <th scope="col">Кнопочный бот</th>
+                  <th scope="col" class="compare__accent">Ассистент 24</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Работает ночью и в выходные</th>
+                  <td data-label="Менеджер"><span class="mark mark--no"><svg class="icon icon--xs" aria-hidden="true"><use href="assets/img/icons.svg#i-x"></use></svg><span class="visually-hidden">нет</span></span></td>
+                  <td data-label="Кнопочный бот"><span class="mark mark--yes"><svg class="icon icon--xs" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span class="visually-hidden">да</span></span></td>
+                  <td data-label="Ассистент 24" class="compare__accent"><span class="mark mark--yes"><svg class="icon icon--xs" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span class="visually-hidden">да</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Понимает вопросы своими словами</th>
+                  <td data-label="Менеджер"><span class="mark mark--yes"><svg class="icon icon--xs" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span class="visually-hidden">да</span></span></td>
+                  <td data-label="Кнопочный бот"><span class="mark mark--no"><svg class="icon icon--xs" aria-hidden="true"><use href="assets/img/icons.svg#i-x"></use></svg><span class="visually-hidden">нет</span></span></td>
+                  <td data-label="Ассистент 24" class="compare__accent"><span class="mark mark--yes"><svg class="icon icon--xs" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span class="visually-hidden">да</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Отвечает за секунды</th>
+                  <td data-label="Менеджер"><span class="mark mark--no"><svg class="icon icon--xs" aria-hidden="true"><use href="assets/img/icons.svg#i-x"></use></svg><span class="visually-hidden">нет</span></span></td>
+                  <td data-label="Кнопочный бот"><span class="mark mark--yes"><svg class="icon icon--xs" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span class="visually-hidden">да</span></span></td>
+                  <td data-label="Ассистент 24" class="compare__accent"><span class="mark mark--yes"><svg class="icon icon--xs" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span class="visually-hidden">да</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Не устаёт и не уходит в отпуск</th>
+                  <td data-label="Менеджер"><span class="mark mark--no"><svg class="icon icon--xs" aria-hidden="true"><use href="assets/img/icons.svg#i-x"></use></svg><span class="visually-hidden">нет</span></span></td>
+                  <td data-label="Кнопочный бот"><span class="mark mark--yes"><svg class="icon icon--xs" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span class="visually-hidden">да</span></span></td>
+                  <td data-label="Ассистент 24" class="compare__accent"><span class="mark mark--yes"><svg class="icon icon--xs" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span class="visually-hidden">да</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Принимает заявки</th>
+                  <td data-label="Менеджер"><span class="mark mark--yes"><svg class="icon icon--xs" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span class="visually-hidden">да</span></span></td>
+                  <td data-label="Кнопочный бот"><span class="mark mark--partial">частично</span></td>
+                  <td data-label="Ассистент 24" class="compare__accent"><span class="mark mark--yes"><svg class="icon icon--xs" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span class="visually-hidden">да</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Стоимость в месяц</th>
+                  <td data-label="Менеджер">зарплата + налоги</td>
+                  <td data-label="Кнопочный бот">от 0&nbsp;₽, но ограничен</td>
+                  <td data-label="Ассистент 24" class="compare__accent"><span data-js="compare-price">от 4&nbsp;900&nbsp;₽</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Тарифы и пилот (ТЗ 7.8) ===================== -->
+    <!-- Цены дублируют config.js как запасной вариант без JS; при смене цен поправьте и здесь -->
+    <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <h2 class="text-h2" id="pricing-title">Тарифы</h2>
+        </div>
+
+        <!-- Плашка пилота: скрывается, если pilot.enabled = false или slotsLeft = 0 -->
+        <div class="pilot" data-js="pilot-banner">
+          <img class="pilot__asya" src="assets/img/asya.svg" width="56" height="56" alt="" loading="lazy">
+          <div class="pilot__body">
+            <span class="badge badge--pilot">Пилот</span>
+            <p class="pilot__text" data-js="pilot-text">Пилот для первых клиентов: запуск за полцены и 14 дней бесплатно.</p>
+            <p class="pilot__slots">Осталось мест: <span class="pilot__count tabular-nums" data-js="pilot-slots">10 из 10</span></p>
+            <p class="pilot__note text-small">В обмен на честный отзыв и разрешение показать ваш бот как пример</p>
+          </div>
+        </div>
+
+        <ul class="pricing__list" role="list" data-js="pricing-list">
+          <li class="price-card" data-js="price-card" data-package="start">
+            <h3 class="text-h3 price-card__title">Старт</h3>
+            <div class="price-card__price">
+              <p class="price-card__caption text-small">Запуск</p>
+              <p class="price-card__launch">
+                <s class="price-card__old tabular-nums" data-js="price-old"><span class="visually-hidden">Без скидки: </span>29&nbsp;900&nbsp;₽</s>
+                <span class="text-price tabular-nums" data-js="price-launch"><span class="visually-hidden">С пилотной скидкой: </span>14&nbsp;900&nbsp;₽</span>
+              </p>
+              <p class="price-card__monthly tabular-nums" data-js="price-monthly">+ 4&nbsp;900&nbsp;₽ в месяц</p>
+            </div>
+            <ul class="price-card__features" role="list" data-js="price-features">
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg>Отвечает 24/7 по базе знаний</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg>Передаёт сложные вопросы вам</li>
+            </ul>
+            <a class="btn btn--secondary btn--block price-card__btn" href="https://t.me/v310_hermes_bot?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%98%D0%98-%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0%20(%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%C2%AB%D0%90%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%2024%C2%BB).%0A%D0%9F%D0%B0%D0%BA%D0%B5%D1%82%3A%20%D0%A1%D1%82%D0%B0%D1%80%D1%82" target="_blank" rel="noopener" data-js="pricing-select" data-package="start">Выбрать Старт</a>
+          </li>
+
+          <li class="price-card price-card--featured" data-js="price-card" data-package="business">
+            <span class="badge badge--featured price-card__badge">
+              <svg class="icon icon--xs" aria-hidden="true"><use href="assets/img/icons.svg#i-star"></use></svg>
+              Популярный выбор
+            </span>
+            <h3 class="text-h3 price-card__title">Бизнес</h3>
+            <div class="price-card__price">
+              <p class="price-card__caption text-small">Запуск</p>
+              <p class="price-card__launch">
+                <s class="price-card__old tabular-nums" data-js="price-old"><span class="visually-hidden">Без скидки: </span>59&nbsp;900&nbsp;₽</s>
+                <span class="text-price tabular-nums" data-js="price-launch"><span class="visually-hidden">С пилотной скидкой: </span>29&nbsp;900&nbsp;₽</span>
+              </p>
+              <p class="price-card__monthly tabular-nums" data-js="price-monthly">+ 7&nbsp;900&nbsp;₽ в месяц</p>
+            </div>
+            <ul class="price-card__features" role="list" data-js="price-features">
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg>Всё из «Старт»</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg>Приём заявок и запись</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg>Уведомления менеджеру</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg>Выгрузка в Google Таблицу</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg>Напоминания клиентам</li>
+            </ul>
+            <a class="btn btn--primary btn--block price-card__btn" href="https://t.me/v310_hermes_bot?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%98%D0%98-%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0%20(%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%C2%AB%D0%90%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%2024%C2%BB).%0A%D0%9F%D0%B0%D0%BA%D0%B5%D1%82%3A%20%D0%91%D0%B8%D0%B7%D0%BD%D0%B5%D1%81" target="_blank" rel="noopener" data-js="pricing-select" data-package="business">Выбрать Бизнес</a>
+          </li>
+
+          <li class="price-card" data-js="price-card" data-package="pro">
+            <h3 class="text-h3 price-card__title">Про</h3>
+            <div class="price-card__price">
+              <p class="price-card__caption text-small">Запуск</p>
+              <p class="price-card__launch">
+                <s class="price-card__old tabular-nums" data-js="price-old"><span class="visually-hidden">Без скидки: </span>от 99&nbsp;900&nbsp;₽</s>
+                <span class="text-price tabular-nums" data-js="price-launch"><span class="visually-hidden">С пилотной скидкой: </span>от 49&nbsp;900&nbsp;₽</span>
+              </p>
+              <p class="price-card__monthly tabular-nums" data-js="price-monthly">+ 12&nbsp;900&nbsp;₽ в месяц</p>
+            </div>
+            <ul class="price-card__features" role="list" data-js="price-features">
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg>Всё из «Бизнес»</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg>CRM: amoCRM, Битрикс24</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg>Каталог и оплата</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg>Аналитика</li>
+            </ul>
+            <a class="btn btn--secondary btn--block price-card__btn" href="https://t.me/v310_hermes_bot?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%98%D0%98-%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0%20(%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%C2%AB%D0%90%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%2024%C2%BB).%0A%D0%9F%D0%B0%D0%BA%D0%B5%D1%82%3A%20%D0%9F%D1%80%D0%BE" target="_blank" rel="noopener" data-js="pricing-select" data-package="pro">Выбрать Про</a>
+          </li>
+        </ul>
+
+        <p class="pricing__note text-small">Ежемесячная плата включает хостинг, работу ИИ, обновление базы знаний и поддержку.</p>
+      </div>
+    </section>
+
+    <!-- ===================== Кто за этим стоит (ТЗ 7.9) ===================== -->
+    <!-- Скрыт, пока config.js → founder.name пустой. JS заполняет данные и снимает hidden -->
+    <section class="section section--alt about" id="about" aria-labelledby="about-title" data-js="founder" hidden>
+      <div class="container grid grid--align-center">
+        <div class="about__photo md-span-4" data-js="founder-photo"></div>
+        <div class="about__text md-span-8">
+          <h2 class="text-h2" id="about-title">Кто за этим стоит</h2>
+          <p class="about__name text-h3" data-js="founder-name"></p>
+          <p class="about__role text-small" data-js="founder-role"></p>
+          <p class="about__bio" data-js="founder-text"></p>
+          <h3 class="text-h3 about__subtitle">Принципы работы</h3>
+          <ul class="about__principles" role="list">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg>Отвечаю сам, а не через менеджеров</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg>Показываю результат до оплаты полной стоимости</li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg>Не обещаю того, что бот не сможет сделать</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Вопросы и ответы (ТЗ 7.10) ===================== -->
+    <section class="section section--alt faq" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <h2 class="text-h2" id="faq-title">Вопросы и ответы</h2>
+        </div>
+        <div class="faq__list">
+          <details class="faq__item">
+            <summary class="faq__question"><span>А если ИИ ответит клиенту ерунду?</span><span class="faq__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="assets/img/icons.svg#i-plus"></use></svg></span></summary>
+            <div class="faq__answer"><p>Ася отвечает только по вашей базе знаний. Если ответа там нет — честно говорит об этом и передаёт вопрос вам или администратору.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question"><span>Это сложно внедрять?</span><span class="faq__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="assets/img/icons.svg#i-plus"></use></svg></span></summary>
+            <!-- Срок запуска (подтвердить) -->
+            <div class="faq__answer"><p>От вас — один созвон и ваш прайс или документы. Остальное делаем мы. Запуск за 5–7 рабочих дней.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question"><span>Не дорого?</span><span class="faq__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="assets/img/icons.svg#i-plus"></use></svg></span></summary>
+            <div class="faq__answer"><p>Посчитайте в <a href="#calculator">калькуляторе</a>, сколько вы теряете уже сейчас. А для первых клиентов есть пилот за полцены.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question"><span>Клиенты не любят ботов.</span><span class="faq__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="assets/img/icons.svg#i-plus"></use></svg></span></summary>
+            <div class="faq__answer"><p>Ася общается вежливо и по-человечески, а клиент в любой момент может попросить живого сотрудника.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question"><span>Что, если не подойдёт?</span><span class="faq__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="assets/img/icons.svg#i-plus"></use></svg></span></summary>
+            <div class="faq__answer"><p>В пилоте первые 14 дней бесплатные — можно отказаться.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question"><span>Мои клиенты не в Telegram.</span><span class="faq__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="assets/img/icons.svg#i-plus"></use></svg></span></summary>
+            <!-- Формулировка про каналы (подтвердить) -->
+            <div class="faq__answer"><p>Сейчас работаем с Telegram. Другие каналы обсуждаем в пакете «Про».</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question"><span>Что с данными моих клиентов?</span><span class="faq__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="assets/img/icons.svg#i-plus"></use></svg></span></summary>
+            <!-- Формулировка про данные (подтвердить) -->
+            <div class="faq__answer"><p>Данные используются только для работы вашего ассистента и не передаются третьим лицам.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question"><span>Сколько стоит работа ИИ?</span><span class="faq__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="assets/img/icons.svg#i-plus"></use></svg></span></summary>
+            <div class="faq__answer"><p>Уже входит в ежемесячную плату — никаких неожиданных счетов.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Заявка через Telegram (без форм: сайт не собирает данные) ===================== -->
+    <section class="section lead" id="lead" aria-labelledby="lead-title">
+      <div class="container grid grid--align-start">
+        <div class="lead__intro md-span-5">
+          <h2 class="text-h2" id="lead-title">Обсудим вашего ассистента</h2>
+          <p class="text-lead">Нажмите кнопку — откроется Telegram с готовым текстом заявки. Останется только отправить. Ответим, зададим пару вопросов о бизнесе и покажем, как Ася будет работать у вас.</p>
+        </div>
+
+        <div class="lead__main md-span-7">
+          <div class="lead-request">
+            <p class="lead-request__label text-small">Текст заявки — его можно поправить в Telegram перед отправкой</p>
+            <p class="lead-request__preview" data-js="lead-preview">Здравствуйте! Хочу обсудить ИИ-ассистента для бизнеса (с сайта «Ассистент 24»).</p>
+            <p class="lead-request__hint text-small">Выбранный тариф, ниша из демо и итог калькулятора добавляются в текст сами.</p>
+            <a class="btn btn--telegram btn--lg btn--block" href="https://t.me/v310_hermes_bot?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%98%D0%98-%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0%20(%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%C2%AB%D0%90%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%2024%C2%BB)." target="_blank" rel="noopener" data-js="lead-request">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-telegram"></use></svg>
+              Отправить заявку в Telegram
+            </a>
+            <p class="lead-request__note text-small">Сайт не собирает и не хранит ваши данные: вы пишете нам напрямую в Telegram.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Подвал (ТЗ 7.12) ===================== -->
+  <footer class="site-footer" data-js="footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="logo" href="#top">
+          <img class="logo__mark" src="assets/img/favicon.svg" width="32" height="32" alt="" loading="lazy">
+          <span class="logo__text">Ассистент 24</span>
+        </a>
+        <p class="site-footer__tagline text-small">ИИ-ассистенты в Telegram для малого и среднего бизнеса.</p>
+      </div>
+      <ul class="site-footer__links" role="list">
+        <li>
+          <a href="https://t.me/v310_hermes_bot" target="_blank" rel="noopener" data-js="tg-owner">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="assets/img/icons.svg#i-telegram"></use></svg>
+            Написать в Telegram
+          </a>
+        </li>
+        <!-- E-mail: показывается, если задан config.js → legal.email -->
+        <li data-js="legal-email-item" hidden><a href="mailto:" data-js="legal-email"></a></li>
+        <li><a href="privacy.html">Политика конфиденциальности</a></li>
+      </ul>
+      <!-- Реквизиты из config.js → legal (форма и имя/название, ИНН): показываются, если заданы -->
+      <p class="site-footer__legal text-small" data-js="legal" hidden></p>
+      <p class="site-footer__copy text-small">© <span data-js="year">2026</span> Ассистент 24</p>
+    </div>
+  </footer>
+
+  <!-- ===================== Закреплённая кнопка (ТЗ 7.13, только < 900 px) ===================== -->
+  <div class="sticky-cta" data-js="sticky-cta" hidden>
+    <a class="btn btn--primary btn--block" href="#lead" data-js="sticky-cta-link">Оставить заявку</a>
+  </div>
+
+</body>
+</html>

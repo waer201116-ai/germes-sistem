@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://waer201116-ai.github.io/germes-sistem/assistant-24/sitemap.xml

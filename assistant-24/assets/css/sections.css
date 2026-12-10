@@ -1,0 +1,1249 @@
+/* Секции лендинга «Ассистент 24»: первый экран, боли, шаги, демо, калькулятор, возможности
+   и сравнение, тарифы и пилот, «Кто за этим стоит», вопросы, форма; появление при прокрутке.
+   Источник: 4_Дизайн.md §2.3, §4.1, §5, §9, §10; ТЗ §5, §7, §8.6, §9.5.
+   Mobile-first: контрольные точки 600 / 900 / 1200 px. */
+
+/* =========================================================================
+   3.4. Первый экран (#hero)
+   ========================================================================= */
+
+.hero {
+  padding-block: var(--space-6) var(--space-8);
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 70% 55% at 100% 0%, var(--color-primary-soft) 0%, rgba(238, 241, 255, 0) 70%),
+    var(--color-bg);
+}
+
+.hero > .container {
+  row-gap: var(--space-7);
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.hero__title {
+  max-width: 20ch;
+}
+
+.hero__actions {
+  align-self: stretch;
+}
+
+.hero__facts {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.hero__fact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--color-text-2);
+}
+
+.hero__fact .icon {
+  color: var(--color-primary);
+}
+
+.hero__visual {
+  position: relative;
+}
+
+/* Мягкое тёплое пятно за чатом */
+.hero__visual::before {
+  content: "";
+  position: absolute;
+  inset: -12% -16%;
+  z-index: 0;
+  background: radial-gradient(closest-side, var(--color-warm-soft) 0%, rgba(255, 241, 236, 0) 100%);
+  pointer-events: none;
+}
+
+/* Крупная Ася — только на компьютере ≥ 1200 px */
+.hero__asya {
+  display: none;
+}
+
+/* Лента мини-чата: фиксированная высота — без сдвигов вёрстки; старые сообщения уходят вверх */
+.chat__feed--hero {
+  height: 260px;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.chat--hero .msg__bubble {
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 600px) {
+  .hero__actions {
+    align-self: flex-start;
+  }
+
+  .hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .chat--hero {
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding-block: var(--space-8) var(--space-9);
+  }
+
+  .chat__feed--hero {
+    height: 360px;
+  }
+
+  .chat--hero {
+    max-width: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero__asya {
+    position: absolute;
+    top: -116px;
+    left: -116px;
+    z-index: 2;
+    display: block;
+    width: 160px;
+    height: 160px;
+    pointer-events: none;
+  }
+
+  .hero__visual {
+    margin-left: var(--space-6);
+  }
+}
+
+/* =========================================================================
+   Боли (#pains) и «Как работает» (#how)
+   ========================================================================= */
+
+.pains__bridge {
+  margin: var(--space-7) auto 0;
+  color: var(--color-ink);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Шаги: на телефоне и планшете — вертикальная линия с номерами */
+.steps {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.step {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 64px;
+}
+
+.step__num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 1.125rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 52px;
+  bottom: calc(-1 * var(--space-6) + 8px);
+  left: 21px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--color-primary-soft);
+}
+
+.step__title {
+  padding-top: 8px;
+}
+
+.step__text {
+  color: var(--color-text-2);
+}
+
+/* Компьютер: 3 колонки, номера соединены горизонтальной линией */
+@media (min-width: 900px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+
+  .step {
+    gap: var(--space-3);
+    padding-left: 0;
+    padding-top: 68px;
+  }
+
+  .step__title {
+    padding-top: 0;
+  }
+
+  .step:not(:last-child)::before {
+    top: 21px;
+    right: calc(-1 * var(--gutter) + 8px);
+    bottom: auto;
+    left: 56px;
+    width: auto;
+    height: 2px;
+  }
+}
+
+/* =========================================================================
+   3.5. Демо (#demo): вкладки ниш + окно чата
+   ========================================================================= */
+
+/* Без JavaScript демо не работает — показываем только подсказку из <noscript> */
+html:not(.js) .demo__layout {
+  display: none;
+}
+
+/* Калькулятор без JavaScript не считает — тоже оставляем только подсказку из <noscript> */
+html:not(.js) .calc {
+  display: none;
+}
+
+.demo__layout {
+  row-gap: var(--space-4);
+}
+
+/* Телефон и планшет: строка «таблеток» с горизонтальной прокруткой без полосы */
+.demo__tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin: -4px;
+  padding: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.demo__tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.demo-tab {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: 0 18px;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--dur-base) var(--ease-in-out),
+    border-color var(--dur-base) var(--ease-in-out),
+    color var(--dur-base) var(--ease-in-out);
+}
+
+.demo-tab__icon,
+.demo-tab__benefit {
+  display: none;
+}
+
+.demo-tab.is-active,
+.demo-tab[aria-selected="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+@media (hover: hover) {
+  .demo-tab:not(.is-active):not([aria-selected="true"]):hover {
+    border-color: var(--color-primary);
+    color: var(--color-ink);
+  }
+}
+
+/* Лента демо: фиксированная высота, прокрутка внутри */
+.chat--demo .chat__feed {
+  height: 360px;
+}
+
+/* Время под пузырём — только в чате первого экрана (§5.4) */
+.chat--demo .msg__time {
+  display: none;
+}
+
+.chat--demo .chat__company {
+  flex-basis: 100%;
+  text-align: left;
+}
+
+/* Карточка уведомления: выезжает сверху (§9.2). demo.js снимает hidden и ставит is-visible */
+.demo-notice {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  opacity: 0;
+  transform: translateY(-12px);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-spring);
+}
+
+.demo-notice.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.demo-notice__title {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--color-text-2);
+}
+
+.demo-notice__actions {
+  margin-top: var(--space-1);
+}
+
+@media (min-width: 420px) {
+  .chat--demo .chat__company {
+    flex-basis: 10rem;
+    text-align: right;
+  }
+}
+
+/* Компьютер: вкладки — вертикальный список карточек слева, чат справа до 480 px */
+@media (min-width: 900px) {
+  .demo__layout {
+    column-gap: var(--space-6);
+  }
+
+  .demo__tabs {
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .demo-tab {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-4);
+    row-gap: var(--space-1);
+    align-items: start;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    white-space: normal;
+    color: var(--color-ink);
+  }
+
+  .demo-tab__icon {
+    display: block;
+    grid-row: 1 / span 2;
+    color: var(--color-primary);
+  }
+
+  .demo-tab__title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  .demo-tab__benefit {
+    display: block;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--color-text-2);
+  }
+
+  .demo-tab.is-active,
+  .demo-tab[aria-selected="true"] {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary);
+    box-shadow: inset 4px 0 0 var(--color-primary);
+    color: var(--color-ink);
+  }
+
+  .demo__panel > .chat,
+  .demo__panel > .demo-notice {
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .demo__panel > .demo-notice {
+    margin-top: var(--space-4);
+  }
+
+  .chat--demo .chat__feed {
+    height: 400px;
+  }
+}
+
+/* =========================================================================
+   3.6. Калькулятор (#calculator)
+   ========================================================================= */
+
+.calc {
+  row-gap: var(--space-7);
+}
+
+.calc__inputs {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.range-field {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.range-field__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.range-field__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text-2);
+}
+
+.range-field__value {
+  flex: none;
+  margin-left: auto;
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.range-field__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Подсказка «?»: значок 24 px, зона нажатия 44 px */
+.hint {
+  flex: none;
+}
+
+.hint__toggle {
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  margin-block: -10px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.hint__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.hint__toggle > span[aria-hidden] {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.hint[open] .hint__toggle > span[aria-hidden] {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.hint__text {
+  position: absolute;
+  top: calc(100% - 52px);
+  right: 0;
+  left: 0;
+  z-index: 5;
+  max-width: 56ch; /* строка подсказки ≤ 68 знаков (4_Дизайн §14) */
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text-2);
+  animation: a24-fade-down var(--dur-base) var(--ease-out) both;
+}
+
+/* Тёмный блок результата — единственный на странице */
+.calc-result {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-ink);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  color: #FFFFFF;
+}
+
+.calc-result :focus-visible {
+  outline-color: #FFFFFF;
+}
+
+.calc-result__label {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: rgba(255, 255, 255, .7);
+}
+
+.calc-result__lost {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  margin-top: calc(-1 * var(--space-3));
+  color: #FFFFFF;
+}
+
+.calc-result__unit {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, .7);
+}
+
+.calc-result__rows {
+  display: grid;
+  margin: var(--space-2) 0 0;
+}
+
+.calc-result__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-3);
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+.calc-result__row:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.calc-result__row dt {
+  flex: 0 1 auto;
+  color: rgba(255, 255, 255, .7);
+}
+
+.calc-result__row dd {
+  flex: 1 1 9rem;
+  min-width: 0;
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  color: #FFFFFF;
+}
+
+.calc-result__pilot {
+  color: rgba(255, 255, 255, .7);
+}
+
+.calc-result__message {
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.calc-result__note {
+  color: rgba(255, 255, 255, .6);
+}
+
+/* Плавающая мини-строка на телефоне: «Теряете ≈ … ↓». calculator.js ставит is-visible */
+.calc-mini,
+.calc-mini:hover,
+.calc-mini:active {
+  color: #FFFFFF;
+}
+
+.calc-mini {
+  position: fixed;
+  top: calc(var(--header-h) + var(--space-2));
+  left: 50%;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: calc(100% - 2 * var(--page-pad));
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  background: var(--color-ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  translate: -50% 0;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.calc-mini.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .calc-mini.is-visible {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (min-width: 600px) {
+  .calc-result {
+    padding: var(--space-6);
+  }
+}
+
+@media (min-width: 900px) {
+  .calc {
+    column-gap: var(--space-6);
+  }
+
+  /* Результат закреплён при прокрутке */
+  .calc__result {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-5));
+  }
+
+  .calc-mini {
+    display: none !important;
+  }
+}
+
+/* =========================================================================
+   Что умеет Ася (#features) и 3.7. таблица сравнения
+   ========================================================================= */
+
+.compare {
+  margin-top: var(--space-8);
+}
+
+.compare__title {
+  margin-bottom: var(--space-5);
+}
+
+/* Телефон (< 600 px): карточки по критериям, подписи — из td[data-label] */
+@media (max-width: 599.98px) {
+  .compare__table,
+  .compare__table tbody,
+  .compare__table tr,
+  .compare__table th,
+  .compare__table td {
+    display: block;
+  }
+
+  .compare__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .compare__table tbody {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .compare__table tr {
+    padding: var(--space-4);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .compare__table th[scope="row"] {
+    margin-bottom: var(--space-2);
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: left;
+  }
+
+  .compare__table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: var(--tap-min);
+    padding: var(--space-2) var(--space-3);
+    border-top: 1px solid var(--color-border);
+    text-align: right;
+  }
+
+  .compare__table td::before {
+    content: attr(data-label);
+    flex: none;
+    font-weight: 600;
+    color: var(--color-text-2);
+    text-align: left;
+  }
+
+  .compare__table td.compare__accent {
+    border-top-color: transparent;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary-soft);
+    color: var(--color-ink);
+  }
+
+  .compare__table td.compare__accent::before {
+    color: var(--color-ink);
+  }
+
+  .compare__table td.compare__accent + td,
+  .compare__table td + td.compare__accent {
+    border-top-color: transparent;
+  }
+}
+
+/* Планшет и компьютер: обычная таблица, колонка «Ассистент 24» выделена */
+@media (min-width: 600px) {
+  .compare__wrap {
+    overflow-x: auto;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2) var(--space-4) 0;
+  }
+
+  .compare__table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .compare__table th,
+  .compare__table td {
+    height: 56px;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.4;
+  }
+
+  .compare__table thead th {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .compare__table thead th:first-child {
+    width: 34%;
+  }
+
+  .compare__table tbody th {
+    font-weight: 600;
+    text-align: left;
+    color: var(--color-ink);
+  }
+
+  .compare__table td {
+    color: var(--color-text-2);
+  }
+
+  .compare__table .compare__accent {
+    background: var(--color-primary-soft);
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .compare__table thead .compare__accent {
+    border-radius: 16px 16px 0 0;
+  }
+
+  .compare__table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .compare__table tbody tr:last-child .compare__accent {
+    border-radius: 0 0 16px 16px;
+  }
+}
+
+/* =========================================================================
+   3.7. Тарифы (#pricing) и плашка пилота
+   ========================================================================= */
+
+.pilot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: var(--container-narrow);
+  margin: 0 auto var(--space-8);
+  padding: var(--space-5);
+  background: var(--color-warm-soft);
+  border-radius: var(--radius-xl);
+}
+
+.pilot__asya {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+
+.pilot__body {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Метка на тёплом фоне — на белой подложке, чтобы читалась (warm-ink на bg 5,52 : 1) */
+.pilot .badge--pilot {
+  background: var(--color-bg);
+}
+
+.pilot__text {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.pilot__slots {
+  color: var(--color-ink);
+}
+
+.pilot__count {
+  white-space: nowrap;
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.pilot__note {
+  color: var(--color-text-2);
+}
+
+@media (min-width: 600px) {
+  .pilot {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .pilot__asya {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* Телефон: столбик, «Бизнес» первым */
+.pricing__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.price-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.price-card--featured {
+  order: -1;
+  padding-top: var(--space-7);
+  border: 2px solid var(--color-primary);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Метка «Популярный выбор» по центру верхнего края, наполовину за карточкой */
+.price-card__badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.price-card__price {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.price-card__caption {
+  color: var(--color-text-2);
+}
+
+.price-card__launch {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.price-card__old {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-decoration-thickness: 1.5px;
+}
+
+.price-card__launch .text-price {
+  color: var(--color-ink);
+}
+
+.price-card__monthly {
+  color: var(--color-text-2);
+}
+
+.price-card__features {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  flex: 1 1 auto;
+}
+
+.price-card__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.price-card__features .icon {
+  margin-top: 3px;
+  color: var(--color-success);
+}
+
+.price-card__btn {
+  margin-top: auto;
+}
+
+.pricing__note {
+  margin: var(--space-6) auto 0;
+  color: var(--color-text-2);
+  text-align: center;
+}
+
+@media (min-width: 600px) {
+  .price-card {
+    padding: var(--space-6);
+  }
+
+  .pricing__list {
+    max-width: 520px;
+    margin-inline: auto;
+  }
+}
+
+/* Компьютер: 3 в ряд, «Бизнес» по центру и выше на 16 px.
+   Подъём — свойством translate, чтобы не спорить с transform появления */
+@media (min-width: 900px) {
+  .pricing__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: var(--gutter);
+    max-width: none;
+    padding-top: var(--space-4);
+  }
+
+  .price-card--featured {
+    order: 0;
+    translate: 0 -16px;
+  }
+}
+
+/* =========================================================================
+   Кто за этим стоит (#about)
+   ========================================================================= */
+
+.about__photo {
+  display: flex;
+  justify-content: center;
+}
+
+.about__img,
+.about__photo img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-surface-2);
+}
+
+.about__text {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.about__role {
+  margin-top: calc(-1 * var(--space-2));
+  color: var(--color-text-2);
+}
+
+.about__role:empty,
+.about__bio:empty {
+  display: none;
+}
+
+.about__bio {
+  color: var(--color-text-2);
+}
+
+.about__subtitle {
+  margin-top: var(--space-3);
+}
+
+.about__principles {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.about__principles li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.about__principles .icon {
+  margin-top: 3px;
+  color: var(--color-success);
+}
+
+@media (min-width: 900px) {
+  .about__img,
+  .about__photo img {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+/* =========================================================================
+   3.8. Вопросы и ответы (#faq): аккордеон на <details>
+   ========================================================================= */
+
+.faq__list {
+  border-top: 1px solid var(--color-border);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 64px;
+  padding-block: var(--space-4);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-ink);
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* «+» поворачивается на 45° и превращается в «×» */
+.faq__item[open] .faq__icon {
+  transform: rotate(45deg);
+}
+
+@media (hover: hover) {
+  .faq__question:hover .faq__icon {
+    background: var(--color-primary);
+    color: #FFFFFF;
+  }
+}
+
+/* Ответ появляется прозрачностью и сдвигом (высота не анимируется — правило §9.3) */
+.faq__answer {
+  padding: var(--space-2) 0 var(--space-5);
+  color: var(--color-text-2);
+}
+
+.faq__item[open] .faq__answer {
+  animation: a24-fade-down var(--dur-base) var(--ease-out) both;
+}
+
+@keyframes a24-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (min-width: 900px) {
+  .faq__question {
+    font-size: var(--fs-h3);
+  }
+}
+
+/* =========================================================================
+   3.8. Заявка через Telegram (#lead): готовый текст и кнопка, без форм
+   ========================================================================= */
+
+.lead > .grid {
+  row-gap: var(--space-6);
+}
+
+.lead__intro {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.lead-request {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+
+.lead-request__label,
+.lead-request__hint,
+.lead-request__note {
+  color: var(--color-text-2);
+}
+
+.lead-request__preview {
+  margin: 0;
+  max-width: none;
+  padding: var(--space-4);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Без JS текст не меняется по выбору — подсказка про автодобавление не нужна */
+html:not(.js) .lead-request__hint {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .lead-request {
+    padding: var(--space-6);
+  }
+}
+
+@media (min-width: 900px) {
+  .lead > .grid {
+    column-gap: var(--space-6);
+  }
+
+  .lead > .grid > .lead__intro {
+    grid-column: 1 / span 5;
+  }
+
+  .lead > .grid > .lead__main {
+    grid-column: 6 / span 7;
+  }
+}
+
+/* =========================================================================
+   3.9. Появление при прокрутке (§9.2): reveal.js ставит .reveal, затем .is-revealed;
+   задержка карточек в группе — --reveal-delay. Без .reveal ничего не скрывается,
+   первый экран reveal.js не трогает. При reduced-motion reveal.js сразу ставит is-revealed
+   ========================================================================= */
+
+.reveal {
+  transition:
+    opacity var(--dur-slow) var(--ease-out) var(--reveal-delay, 0ms),
+    transform var(--dur-slow) var(--ease-out) var(--reveal-delay, 0ms),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.reveal:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* transform: none — иначе ломается position: sticky у результата калькулятора */
+.reveal.is-revealed {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal:not(.is-revealed) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .faq__item[open] .faq__answer,
+  .hint__text,
+  .lead-success,
+  .lead-success__icon {
+    animation: none;
+  }
+}

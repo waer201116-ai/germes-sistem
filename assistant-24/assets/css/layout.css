@@ -1,0 +1,161 @@
+/* Раскладка: контейнеры, сетка, секции. Источник: 4_Дизайн.md §4, §10; ТЗ §5–§6.
+   Сетка: телефон 4 колонки / ≥ 600 px — 8 / ≥ 900 px — 12 (переменные в tokens.css). */
+
+/* ---------- Контейнеры ---------- */
+
+/* Основной: 1200 px по центру, поля 20 / 32 / 40 px */
+.container {
+  width: min(100% - 2 * var(--page-pad), var(--container));
+  margin-inline: auto;
+}
+
+/* Узкий: вопросы и ответы, политика — 760 px */
+.container--narrow {
+  width: min(100% - 2 * var(--page-pad), var(--container-narrow));
+}
+
+/* ---------- Сетка ---------- */
+
+/* По умолчанию каждый элемент сетки занимает всю ширину (телефон — одна колонка).
+   Ширина на больших экранах задаётся классами sm-span-N (≥ 600 px) и md-span-N (≥ 900 px). */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.grid > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.grid--align-start {
+  align-items: start;
+}
+
+.grid--align-center {
+  align-items: center;
+}
+
+@media (min-width: 600px) {
+  .grid > .sm-span-2 { grid-column: span 2; }
+  .grid > .sm-span-4 { grid-column: span 4; }
+  .grid > .sm-span-6 { grid-column: span 6; }
+  .grid > .sm-span-8 { grid-column: span 8; }
+}
+
+@media (min-width: 900px) {
+  .grid > .md-span-3 { grid-column: span 3; }
+  .grid > .md-span-4 { grid-column: span 4; }
+  .grid > .md-span-5 { grid-column: span 5; }
+  .grid > .md-span-6 { grid-column: span 6; }
+  .grid > .md-span-7 { grid-column: span 7; }
+  .grid > .md-span-8 { grid-column: span 8; }
+  .grid > .md-span-12 { grid-column: 1 / -1; }
+  .grid > .md-start-3 { grid-column-start: 3; }
+}
+
+/* Простая адаптивная сетка карточек: 1 колонка → 2 (≥ 600 px) → 3 (≥ 900 px).
+   На планшете третья карточка растягивается на всю ширину (4_Дизайн.md §10). */
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gutter);
+}
+
+@media (min-width: 600px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cards > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
+/* Вертикальный поток с одинаковым шагом */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--space-4));
+}
+
+/* ---------- Секции ---------- */
+
+main {
+  display: block;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-pad);
+  background: var(--color-bg);
+}
+
+/* Чередование фонов bg → surface → bg… (4_Дизайн.md §2.3): ставится классом в разметке,
+   чтобы скрытый блок (например, «Кто за этим стоит») не сбивал порядок */
+.section--alt {
+  background: var(--color-surface);
+}
+
+/* Якорь секции не прячется под закреплённой шапкой */
+.section[id],
+main [id] {
+  scroll-margin-top: var(--header-h);
+}
+
+/* Шапка секции: заголовок + подзаголовок, отступ до содержимого 48 px */
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+  max-width: 56rem;
+}
+
+/* По центру — только «Знакомо?», «Тарифы», «Попробуйте сами» и только на компьютере */
+@media (min-width: 900px) {
+  .section-head--center {
+    align-items: center;
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
+/* Первый экран: высота не меньше экрана за вычетом шапки, с запасом для старых браузеров */
+.section--hero {
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .section--hero {
+    min-height: 0;
+  }
+}
+
+/* ---------- Ряды кнопок ---------- */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (min-width: 600px) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
